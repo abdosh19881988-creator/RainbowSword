@@ -26,6 +26,14 @@ jobs:
           mkdir project
           unzip "RAINBOW_SWORD_Fabric_1.21.4 (1).zip" -d project
 
+      - name: Fix Minecraft names
+        run: |
+          sed -i \
+            -e 's/ItemAttributeModifiers/AttributeModifiersComponent/g' \
+            -e 's/net.minecraft.entity.EquipmentSlotGroup/net.minecraft.component.type.AttributeModifierSlot/g' \
+            -e 's/EquipmentSlotGroup/AttributeModifierSlot/g' \
+            project/src/main/java/com/rainbowsword/RainbowSword.java
+
       - name: Build mod
         working-directory: project
         run: gradle build
