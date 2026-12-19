@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir project
           unzip "RAINBOW_SWORD_Fabric_1.21.4 (1).zip" -d project
-
+ 
       - name: Fix Minecraft names
         run: |
           sed -i \
@@ -34,11 +34,6 @@ jobs:
             -e 's/EquipmentSlotGroup/AttributeModifierSlot/g' \
             project/src/main/java/com/rainbowsword/RainbowSword.java
 
-      - name: Build mod
-        working-directory: project
-        run: gradle build
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RAINBOW-SWORD-JAR
-          path: project/build/libs/*.jar
+          sed -i \
+            's/new DustParticleEffect(rgb, 1.15f)/new DustParticleEffect(((int)(r * 255) << 16) | ((int)(g * 255) << 8) | (int)(b * 255), 1.15f)/' \
+            project/src/main/java/com/rainbowsword/RainbowSwordClient.java
