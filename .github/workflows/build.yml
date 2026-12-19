@@ -36,4 +36,12 @@ jobs:
 
           sed -i \
             's/new DustParticleEffect(rgb, 1.15f)/new DustParticleEffect(((int)(r * 255) << 16) | ((int)(g * 255) << 8) | (int)(b * 255), 1.15f)/' \
-            project/src/main/java/com/rainbowsword/RainbowSwordClient.java
+            project/src/main/java/com/rainbowsword/RainbowSwordClient.java 
+          
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: RAINBOW-SWORD-JAR
+          path: project/build/libs/*.jar
+          if-no-files-found: error
+
