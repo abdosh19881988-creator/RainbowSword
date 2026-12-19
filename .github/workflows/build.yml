@@ -24,7 +24,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir project
-          unzip "RAINBOW_SWORD_Fabric_1.21.4 (1).zip" -d project
+          unzip "RAINBOW_SWORD_Fabric_1.21.4 (2).zip" -d project
  
       - name: Fix Minecraft names
         run: |
